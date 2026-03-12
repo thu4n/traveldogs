@@ -677,7 +677,7 @@ function renderTimeline() {
       <div class="tl-card">
         <div class="tl-card-top">
           <h3>${item.task}</h3>
-          <span class="type-badge ${meta.badge}">${meta.label}</span>
+          <span class="type-badge badge-expense" onclick="event.stopPropagation(); openDetail(State.currentDayIdx, ${idx}, 'expense');">Nhập chi tiêu</span>
         </div>
         <div class="tl-location">
           📍 ${(item.locations || [])
@@ -701,13 +701,13 @@ function renderTimeline() {
 }
 
 // ─── DETAIL PAGE ──────────────────────────
-function openDetail(dayIdx, itemIdx) {
+function openDetail(dayIdx, itemIdx, tabName = "info") {
   State.currentDayIdx = dayIdx;
   State.currentItemIdx = itemIdx;
   showPage("detail-page");
   setNavBack("Timeline", true);
   buildDropdown();
-  renderDetail();
+  renderDetail(tabName);
 
   // CHECK IF WE NEED TO SHOW THE LOADER
   const item = State.currentTrip.days[dayIdx].items[itemIdx];
@@ -735,7 +735,7 @@ function openDetail(dayIdx, itemIdx) {
   window.history.pushState({}, "", url);
 }
 
-function renderDetail() {
+function renderDetail(tabName = "info") {
   const day = State.currentTrip.days[State.currentDayIdx];
   const item = day.items[State.currentItemIdx];
 
@@ -756,8 +756,8 @@ function renderDetail() {
   // Render map (must happen before tabs)
   renderDetailMap(item);
 
-  // Default to info tab
-  switchTab("info");
+  // Default to specified tab or info tab
+  switchTab(tabName);
   renderInfoTab(item);
   renderDirectionTab(item);
   renderContentTab(item);
