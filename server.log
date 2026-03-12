@@ -1,0 +1,5 @@
+127.0.0.1 - - [12/Mar/2026 03:05:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 03:05:40] "GET /styles/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 03:05:40] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 03:05:41] "GET /data/trips.json HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 03:05:42] "GET /data/dalat-roads.geojson HTTP/1.1" 200 -

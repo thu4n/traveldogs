@@ -558,6 +558,17 @@ nav {
   background: #ebf5fb;
   color: #2c3e50;
 }
+.badge-expense {
+  background: var(--bamboo-dark);
+  color: white;
+  cursor: pointer;
+  border: 1px solid var(--bamboo-dark);
+  transition: all 0.2s;
+}
+.badge-expense:hover {
+  background: var(--bamboo-darkest);
+  border-color: var(--bamboo-darkest);
+}
 .tl-location {
   font-size: 0.8rem;
   color: var(--text-light);
